@@ -237,7 +237,7 @@ header {
   width: 100%;
   color: var(--violet);
   background: rgba(28, 36, 65, 0.93);
-  background: linear-gradient(150deg, rgba(212, 105, 128, 0.57), rgba(240, 160, 110, 0.95)), url('../img/header.jpg');
+  background: linear-gradient(150deg, rgba(212, 105, 128, 0.57), rgba(240, 160, 110, 0.95)), url('../img/header.svg');
   background-size: cover, cover;
   padding: 200px 0 0 0;
 }
@@ -1236,6 +1236,11 @@ a.light-white:hover, a.light-white:active {
 }
 
 @media (max-width: 768px) {
+  header {
+    /* Keep the oak leaf in view when the hero is cropped to portrait. */
+    background-position: 0 0, 16% 0;
+  }
+
   .pricing {
     margin-bottom: 30px;
   }
