@@ -1237,7 +1237,7 @@ a.light-white:hover, a.light-white:active {
 
 @media (max-width: 768px) {
   header {
-    /* Keep the oak leaf in view when the hero is cropped to portrait. */
+    /* Keep the Java code in view when the hero is cropped to portrait. */
     background-position: 0 0, 16% 0;
   }
 
