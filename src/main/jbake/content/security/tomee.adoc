@@ -8,6 +8,8 @@ We also list the versions of Apache TomEE the flaw is known to affect, and where
 
 IMPORTANT: Only Apache TomEE 10.x and 11.x are maintained. End of life versions may be listed as affected, but they receive no fixes. See xref:security.adoc#supported-versions[Supported versions].
 
+NOTE: Vulnerabilities are listed here once their advisory is published, which can be up to six weeks after the release that fixes them. Releases that contain security fixes say so in their release notes. See xref:security.adoc#disclosure-policy[Disclosure policy].
+
 NOTE: Vulnerabilities that are not TomEE vulnerabilities but have either been incorrectly reported against TomEE or where TomEE provides a workaround are listed bellow in the section "Not a vulnerability".
 
 Please note that binary patches are never provided.
