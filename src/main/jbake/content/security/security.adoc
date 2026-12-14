@@ -18,6 +18,42 @@ Vulnerability announcements list end of life versions as affected where this is 
 If you are running an end of life version, upgrade to a maintained release line.
 If you need help with older versions, see the xref:../community/commercial.adoc[Commercial Support] page.
 
+[[disclosure-policy]]
+== Disclosure policy
+
+Apache TomEE is a platform that other software runs on.
+Many organisations need time to test, approve and roll out a new TomEE release, and their CVE scanners often set short deadlines once a vulnerability is public.
+To give users time to upgrade in their normal cycle, the TomEE project discloses vulnerabilities as follows.
+
+=== Release first, advisory later
+
+Security fixes are shipped in a regular release without the vulnerability details.
+The release notes and the release announcement state clearly that the release contains security fixes and should be applied soon.
+
+The CVE advisories, with the affected versions and the releases that fix them, are published up to six weeks after the release.
+This delay is a maximum, not a rule.
+If a vulnerability is exploited, discussed in public, or otherwise known, we publish the advisory right away.
+
+The delay does not hide the details from anyone who wants them: the fixes are in the public source repository and can be found by analysing the commits.
+Its purpose is to give users time to upgrade before scanners flag their deployments.
+If you rely on TomEE, follow the xref:support.adoc[users mailing list] and upgrade when a release contains security fixes.
+
+=== Where fixes are developed
+
+Security fixes are normally developed in the public source repository.
+For very severe issues, such as remote code execution, the PMC may develop the fix in a private repository and push it to the public repository once the release is out.
+
+=== End of life versions
+
+Advisories list end of life versions as affected where this is known.
+They state clearly that end of life versions do not get a fix, and refer to the <<supported-versions,supported versions>>.
+We recommend always running the latest release of a maintained release line.
+
+=== Releases
+
+We aim to release about every two months to keep pace with upstream projects such as Apache Tomcat and Apache ActiveMQ.
+If a security fix is ready between two regular releases, we release soon rather than waiting for the next one.
+
 == Security updates
 
 Please note that, except in rare circumstances, binary patches are not produced for individual vulnerabilities. To obtain the binary fix for a particular vulnerability you should upgrade to an Apache TomEE version where that vulnerability has been fixed.
