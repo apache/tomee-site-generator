@@ -1804,11 +1804,6 @@ a.box:focus {
   border-color: var(--box-accent);
 }
 
-.tomee-cat {
-  max-width: 100%;
-  height: auto;
-}
-
 /* Ribbon in the top right corner, below the navigation bar */
 .github-ribbon {
   position: absolute;

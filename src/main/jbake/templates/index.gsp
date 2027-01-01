@@ -56,15 +56,12 @@
     </header>
     <section>
 		<div class="container">
-			<div class="row section align-items-center justify-content-center">
-                <div class="col-md-4 text-center">
-                    <img class="tomee-cat" src="img/tomee-cat.svg" alt="The Apache TomEE logo, a cat baring its teeth" width="280" height="212">
-                </div>
-                <div class="col-md-7">
-                    <p class="lead muted">Apache TomEE, pronounced “Tommy”, is a Jakarta EE application server. It extends Apache Tomcat and is assembled from a vanilla Apache Tomcat zip file. We start with Apache Tomcat, add our jars, and zip up the rest.
-                        The result is Tomcat plus EE features - TomEE.</p>
-                </div>
-            </div>
+			<div class="row d-flex section">
+				<div class="col-md-9 text-center m-auto">
+                        <h3 class="lead muted">Apache TomEE, pronounced “Tommy”, is a Jakarta EE application server extends Apache Tomcat that is assembled from a vanilla Apache Tomcat zip file. We start with Apache Tomcat, add our jars, and zip up the rest.
+                            The result is Tomcat plus EE features - TomEE.</h3>
+				</div>
+			</div>
             <div class="row d-flex section no-padding">
 			<div class="col-md-6 d-flex f-column-start accented-block accent-violet f-space-between">
                     <div class="block-content">
