@@ -42,8 +42,8 @@ import java.util.zip.ZipInputStream;
  * Runs the javadoc tool, or unpacks javadoc that was already released.
  *
  * The tool stops if a source file uses a type that is not on the classpath. The jars of
- * a released TomEE resolve nearly all of them. The few files that need other libraries,
- * such as JUnit, are left out.
+ * a released TomEE and the ones in javadoc-libraries.txt resolve nearly all of them. Files
+ * that need other libraries are left out. If the log lists such files, add the libraries.
  */
 final class JavadocTool {
 
@@ -134,13 +134,26 @@ final class JavadocTool {
         if (!directory.exists()) unzip(zip, directory.toPath(), "webapps/");
 
         try (Stream<Path> paths = Files.walk(directory.toPath())) {
-            return paths.filter(path -> path.toString().endsWith(".jar"))
+            final Stream<String> distribution = paths.filter(path -> path.toString().endsWith(".jar"))
                     .map(path -> path.toAbsolutePath().toString())
-                    .sorted()
+                    .sorted();
+            return Stream.concat(distribution, additionalLibraries().map(library -> download(library, cache).getAbsolutePath()))
                     .collect(Collectors.joining(File.pathSeparator));
         } catch (final IOException e) {
             throw new UncheckedIOException(e);
         }
+    }
+
+    private static Stream<String> additionalLibraries() throws IOException {
+        return IO.slurp(JavadocTool.class.getClassLoader().getResource("javadoc-libraries.txt")).lines()
+                .map(String::trim)
+                .filter(line -> !line.isEmpty() && !line.startsWith("#"))
+                .map(JavadocTool::centralUrl);
+    }
+
+    static String centralUrl(final String coordinates) {
+        final String[] parts = coordinates.split(":");
+        return String.format("https://repo.maven.apache.org/maven2/%s/%s/%s/%2$s-%3$s.jar", parts[0].replace('.', '/'), parts[1], parts[2]);
     }
 
     private static File download(final String url, final File cache) {
