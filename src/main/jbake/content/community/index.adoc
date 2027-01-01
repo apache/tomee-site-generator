@@ -6,34 +6,34 @@
 Apache TomEE is built by volunteers. Questions, bug reports, documentation and code are all welcome.
 
 ++++
-<div class="cards">
-  <div class="card accent-violet">
-    <h3><i class="fa fa-code-fork"></i> Contribute</h3>
+<div class="boxes">
+  <div class="box accent-violet">
+    <h3><i class="fa fa-code-fork" aria-hidden="true"></i> Contribute</h3>
     <p>Find a first task and get your change merged.</p>
     <ul>
-      <li><a href="contributing/contribution-tips.html">Contribution tips</a></li>
-      <li><a href="contributing/workflow.html">Contribution workflow</a></li>
-      <li><a href="sources.html">Source code</a></li>
-      <li><a href="contributing/website.html">Improve this website</a></li>
+      <li><i class="fa fa-fw fa-lightbulb-o" aria-hidden="true"></i> <a href="contributing/contribution-tips.html">Contribution tips</a></li>
+      <li><i class="fa fa-fw fa-random" aria-hidden="true"></i> <a href="contributing/workflow.html">Contribution workflow</a></li>
+      <li><i class="fa fa-fw fa-git" aria-hidden="true"></i> <a href="sources.html">Source code</a></li>
+      <li><i class="fa fa-fw fa-pencil" aria-hidden="true"></i> <a href="contributing/website.html">Improve this website</a></li>
     </ul>
   </div>
-  <div class="card accent-red">
-    <h3><i class="fa fa-comments"></i> Get help</h3>
+  <div class="box accent-red">
+    <h3><i class="fa fa-comments" aria-hidden="true"></i> Get help</h3>
     <p>Ask the community or find a company that supports TomEE.</p>
     <ul>
-      <li><a href="../security/support.html">Support</a></li>
-      <li><a href="../mailing-lists.html">Mailing lists</a></li>
-      <li><a href="https://issues.apache.org/jira/projects/TOMEE">Issue tracker</a></li>
-      <li><a href="commercial.html">Commercial support</a></li>
+      <li><i class="fa fa-fw fa-life-ring" aria-hidden="true"></i> <a href="../security/support.html">Support</a></li>
+      <li><i class="fa fa-fw fa-envelope-o" aria-hidden="true"></i> <a href="../mailing-lists.html">Mailing lists</a></li>
+      <li><i class="fa fa-fw fa-bug" aria-hidden="true"></i> <a href="https://issues.apache.org/jira/projects/TOMEE">Issue tracker</a></li>
+      <li><i class="fa fa-fw fa-briefcase" aria-hidden="true"></i> <a href="commercial.html">Commercial support</a></li>
     </ul>
   </div>
-  <div class="card accent-orange">
-    <h3><i class="fa fa-users"></i> People</h3>
+  <div class="box accent-orange">
+    <h3><i class="fa fa-users" aria-hidden="true"></i> People</h3>
     <p>Meet the contributors and follow the project.</p>
     <ul>
-      <li><a href="contributors.html">Wall of fame</a></li>
-      <li><a href="contributor-resources.html">Contributor and committer resources</a></li>
-      <li><a href="social.html">Social media</a></li>
+      <li><i class="fa fa-fw fa-trophy" aria-hidden="true"></i> <a href="contributors.html">Wall of fame</a></li>
+      <li><i class="fa fa-fw fa-folder-open-o" aria-hidden="true"></i> <a href="contributor-resources.html">Contributor and committer resources</a></li>
+      <li><i class="fa fa-fw fa-share-alt" aria-hidden="true"></i> <a href="social.html">Social media</a></li>
     </ul>
   </div>
 </div>

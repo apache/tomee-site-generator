@@ -1,0 +1,18 @@
+{
+  "name": "tomee-site-generator",
+  "private": true,
+  "description": "Scripts, styles and fonts of tomee.apache.org",
+  "license": "Apache-2.0",
+  "scripts": {
+    "build": "esbuild src/main/frontend/site.js src/main/frontend/site.css --bundle --minify --legal-comments=eof --log-level=warning --target=es2020 --outdir=target/jbake/assets --entry-names=[ext]/[name] --asset-names=fonts/[name] --loader:.woff=file --loader:.woff2=file --loader:.ttf=empty --loader:.eot=empty --loader:.otf=empty --loader:.svg=empty --external:../img/* && node src/main/frontend/licenses.mjs"
+  },
+  "devDependencies": {
+    "@fontsource/bebas-neue": "6.0.2",
+    "@fontsource/montserrat": "6.0.2",
+    "@fontsource/poppins": "6.0.0",
+    "bootstrap": "5.3.9",
+    "esbuild": "0.28.2",
+    "font-awesome": "4.7.0",
+    "highlight.js": "11.13.0"
+  }
+}

@@ -1,0 +1,13 @@
+/* As per ASF privacy policies all fonts are served from tomee.apache.org. */
+@import "@fontsource/bebas-neue/400.css";
+@import "@fontsource/montserrat/700.css";
+@import "@fontsource/poppins/300.css";
+@import "@fontsource/poppins/400.css";
+@import "@fontsource/poppins/500.css";
+@import "@fontsource/poppins/600.css";
+@import "@fontsource/poppins/700.css";
+@import "bootstrap/dist/css/bootstrap.css";
+@import "font-awesome/css/font-awesome.css";
+@import "./idea.css";
+@import "./cardio.css";
+@import "./bootstrap-overrides.css";

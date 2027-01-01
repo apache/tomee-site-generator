@@ -3,7 +3,7 @@
   <div id="main-block">
     <header id="intro">
         <div class="container">
-            <div class="table">
+            <div class="hero">
                 <div class="header-text">
                     <div class="row">
                         <div class="col-md-12 text-center index-title">
@@ -13,13 +13,13 @@
                             <h2 class="white">Now with Jakarta EE10 Support!</h2>
                         </div>
                     </div>
-                    <div style="opacity: 0;" class="row animated fadeInUp text-left header-links">
+                    <div class="row g-0 text-start header-links">
                         <div class="col-md-3 no-padding">
                         </div>
                         <div class="col-md-3 no-padding">
                             <a href="docs.html">
                                 <div class="link-block">
-                                    <i class="icon_documents_alt white circled-icon"></i>
+                                    <i class="fa fa-fw fa-book white circled-icon"></i>
                                     <div class="bottom">
                                         <h4 class="white">Documentation</h4>
                                         <h5 class="white">Learn more about Apache TomEE</h5>
@@ -30,7 +30,7 @@
                         <div class="col-md-3 no-padding">
                             <a href="community/index.html">
                                 <div class="link-block">
-                                    <i class="icon_group white circled-icon"></i>
+                                    <i class="fa fa-fw fa-users white circled-icon"></i>
                                     <div class="bottom">
                                         <h4 class="white">Community</h4>
                                         <h5 class="white">How can I contribute to TomEE?</h5>
@@ -41,7 +41,7 @@
                         <div class="col-md-3 no-padding">
                             <a href="download.html">
                                 <div class="link-block">
-                                    <i class="icon_download white circled-icon"></i>
+                                    <i class="fa fa-fw fa-download white circled-icon"></i>
                                     <div class="bottom">
                                         <h4 class="white">Downloads</h4>
                                         <h5 class="white">How can I download Apache TomEE?</h5>
@@ -56,20 +56,20 @@
     </header>
     <section>
 		<div class="container">
-			<div class="row animated fadeInUp d-flex section" style="opacity: 0;">
+			<div class="row d-flex section">
 				<div class="col-md-9 text-center m-auto">
                         <h3 class="lead muted">Apache TomEE, pronounced “Tommy”, is an Jakarta EE 10 application server extends Apache Tomcat that is assembled from a vanilla Apache Tomcat zip file. We start with Apache Tomcat, add our jars, and zip up the rest.
                             The result is Tomcat plus EE features - TomEE.</h3>
 				</div>
 			</div>
-            <div class="row animated fadeInUp d-flex section no-padding" style="opacity: 0;">
+            <div class="row d-flex section no-padding">
 			<div class="col-md-6 d-flex f-column-start accented-block accent-violet f-space-between">
                     <div class="block-content">
                         <h5 class="muted">Milestone Release - Jakarta EE 11</h5>
                         <h4 class="muted">apache-tomee-11.0.0-M2</h4>
                         <p>Milestone Release, Apache TomEE 11 implements Jakarta EE 11 with MicroProfile 7.1. It runs on Java 17 or higher. Intended for evaluation only - not for production.</p>
                     </div>
-                    <a class="btn btn-accent btn-primary square"  href="download.html#tomee-11"><i class="icon_plus"></i>Download</a>
+                    <a class="btn btn-accent btn-primary square"  href="download.html#tomee-11"><i class="fa fa-plus"></i>Download</a>
 				</div>
                 <div class="col-md-6 d-flex f-column-end accented-block accent-red f-space-between">
                     <div class="block-content">
@@ -77,10 +77,10 @@
                         <h4 class="muted">apache-tomee-10.3.0</h4>
                         <p>Final Release, Apache TomEE 10.3 implements Jakarta EE 10 with MicroProfile 6.1. It runs on Java 17 or higher.</p>
                     </div>
-                    <a class="btn btn-accent btn-primary square"  href="download.html#tomee-10"><i class="icon_plus"></i>Download</a>
+                    <a class="btn btn-accent btn-primary square"  href="download.html#tomee-10"><i class="fa fa-plus"></i>Download</a>
 				</div>
 			</div>
-            <div class="row animated fadeInUp d-flex section" style="opacity: 0;">  
+            <div class="row d-flex section">  
 				<div class="col-md-6 d-flex f-space-between">
                     <div class="flavours-block">
                         <div class="flavours-title">
@@ -124,14 +124,14 @@
                             Apache TomEE comes with four different flavors, Web Profile, MicroProfile, Plus and Plume. Apache TomEE Web Profile delivers Servlets, JSP, JSF, JTA, JPA, CDI, Bean Validation and EJB Lite. Apache TomEE MicroProfile adds support for MicroProfile.  Apache TomEE Plus and Plume add support for JMS, JAX-WS and more.
                         </p>
                     </div>
-                    <a class="btn btn-accent btn-primary square"  href="comparison.html"><i class="icon_plus"></i>See Comparison</a>
+                    <a class="btn btn-accent btn-primary square"  href="comparison.html"><i class="fa fa-plus"></i>See Comparison</a>
 				</div>
 			</div>    
         </div>
     </section>
     <section class="committers-info-section">
         <div class="container">
-            <div class="row animated fadeInUp" style="opacity: 0;">  
+            <div class="row">  
 				<div class="col-md-3">
                     <div class="info-count">100</div>
                     <div class="info-title">Contributors</div>
@@ -153,14 +153,14 @@
     </section>
     <section>
 		<div class="container">
-            <div class="row animated fadeInUp d-flex section" style="opacity: 0;">  
+            <div class="row d-flex section">  
 				<div class="col-md-6 d-flex f-column-start accented-block accent-violet f-space-between">
                     <div class="block-content">
                         <h5 class="muted">Learn TomEE with</h5>
                         <div class="jakarta-ee-logo"></div>
                         <p>Jakarta EE, powered by participation, is focused on enabling community-driven collaboration and open innovation for the cloud. </p>
                     </div>
-                    <a class="btn btn-accent btn-primary square"  href="latest/examples/"><i class="icon_plus"></i>Examples</a>
+                    <a class="btn btn-accent btn-primary square"  href="latest/examples/"><i class="fa fa-plus"></i>Examples</a>
 				</div>
                 <div class="col-md-6 d-flex f-column-end accented-block accent-red f-space-between">
                     <div class="block-content">
@@ -170,7 +170,7 @@
                             MicroProfile is an open forum that optimizes Enterprise Java for a microservice architecture by innovating across multiple implementations and collaborating on common areas of interest with a goal of standardization.
                         </p>
                     </div>
-                    <a class="btn btn-accent btn-primary square"  href="latest/examples/"><i class="icon_plus"></i>Examples</a>
+                    <a class="btn btn-accent btn-primary square"  href="latest/examples/"><i class="fa fa-plus"></i>Examples</a>
 				</div>
 			</div>
 		</div>

@@ -32,32 +32,32 @@ public class VersionsIndex {
 
     private static final String GUIDES = """
             <h2 id="guides">Guides</h2>
-            <div class="cards">
-              <div class="card accent-violet">
-                <h3><i class="fa fa-cogs"></i> Administration</h3>
+            <div class="boxes">
+              <div class="box accent-violet">
+                <h3><i class="fa fa-cogs" aria-hidden="true"></i> Administration</h3>
                 <ul>
-                  <li><a href="latest/docs/admin/configuration/index.html">Server configuration</a></li>
-                  <li><a href="latest/docs/admin/file-layout.html">Directory structure</a></li>
-                  <li><a href="latest/docs/admin/cluster/index.html">Clustering and high availability</a></li>
-                  <li><a href="latest/docs/advanced/setup/index.html">Setup for production</a></li>
+                  <li><i class="fa fa-fw fa-sliders" aria-hidden="true"></i> <a href="latest/docs/admin/configuration/index.html">Server configuration</a></li>
+                  <li><i class="fa fa-fw fa-folder-open-o" aria-hidden="true"></i> <a href="latest/docs/admin/file-layout.html">Directory structure</a></li>
+                  <li><i class="fa fa-fw fa-share-alt" aria-hidden="true"></i> <a href="latest/docs/admin/cluster/index.html">Clustering and high availability</a></li>
+                  <li><i class="fa fa-fw fa-check-square-o" aria-hidden="true"></i> <a href="latest/docs/advanced/setup/index.html">Setup for production</a></li>
                 </ul>
               </div>
-              <div class="card accent-red">
-                <h3><i class="fa fa-code"></i> Development</h3>
+              <div class="box accent-red">
+                <h3><i class="fa fa-code" aria-hidden="true"></i> Development</h3>
                 <ul>
-                  <li><a href="latest/docs/developer/ide/index.html">IDEs</a></li>
-                  <li><a href="latest/docs/developer/testing/index.html">Testing</a></li>
-                  <li><a href="latest/docs/developer/tools/index.html">Build tools and plugins</a></li>
-                  <li><a href="latest/docs/developer/classloading/index.html">Class loading</a></li>
+                  <li><i class="fa fa-fw fa-desktop" aria-hidden="true"></i> <a href="latest/docs/developer/ide/index.html">IDEs</a></li>
+                  <li><i class="fa fa-fw fa-flask" aria-hidden="true"></i> <a href="latest/docs/developer/testing/index.html">Testing</a></li>
+                  <li><i class="fa fa-fw fa-wrench" aria-hidden="true"></i> <a href="latest/docs/developer/tools/index.html">Build tools and plugins</a></li>
+                  <li><i class="fa fa-fw fa-sitemap" aria-hidden="true"></i> <a href="latest/docs/developer/classloading/index.html">Class loading</a></li>
                 </ul>
               </div>
-              <div class="card accent-orange">
-                <h3><i class="fa fa-rocket"></i> Advanced</h3>
+              <div class="box accent-orange">
+                <h3><i class="fa fa-rocket" aria-hidden="true"></i> Advanced</h3>
                 <ul>
-                  <li><a href="latest/docs/developer/configuration/cxf.html">REST and web services with CXF</a></li>
-                  <li><a href="latest/docs/advanced/jms/jms-configuration.html">JMS and message-driven beans</a></li>
-                  <li><a href="latest/docs/advanced/client/jndi.html">JNDI clients</a></li>
-                  <li><a href="latest/docs/advanced/shading/index.html">Fat jars</a></li>
+                  <li><i class="fa fa-fw fa-exchange" aria-hidden="true"></i> <a href="latest/docs/developer/configuration/cxf.html">REST and web services with CXF</a></li>
+                  <li><i class="fa fa-fw fa-envelope-o" aria-hidden="true"></i> <a href="latest/docs/advanced/jms/jms-configuration.html">JMS and message-driven beans</a></li>
+                  <li><i class="fa fa-fw fa-plug" aria-hidden="true"></i> <a href="latest/docs/advanced/client/jndi.html">JNDI clients</a></li>
+                  <li><i class="fa fa-fw fa-archive" aria-hidden="true"></i> <a href="latest/docs/advanced/shading/index.html">Fat jars</a></li>
                 </ul>
               </div>
             </div>
@@ -84,9 +84,9 @@ public class VersionsIndex {
                 + "\n"
                 + "++++\n"
                 + "<h2 id=\"versions\">Versions</h2>\n"
-                + "<div class=\"cards\">\n" + versions + "</div>\n"
+                + "<div class=\"boxes\">\n" + versions + "</div>\n"
                 + GUIDES
-                + (apis.isEmpty() ? "" : "<h2 id=\"api\">API reference</h2>\n<div class=\"cards cards-small\">\n" + apis + "</div>\n")
+                + (apis.isEmpty() ? "" : "<h2 id=\"api\">API reference</h2>\n<div class=\"boxes boxes-small\">\n" + apis + "</div>\n")
                 + "++++\n";
 
         try {
@@ -102,17 +102,17 @@ public class VersionsIndex {
         final boolean stable = "Stable".equals(source.getLabel());
 
         final StringBuilder card = new StringBuilder();
-        card.append("<div class=\"card ").append(stable ? "accent-red" : "accent-violet").append("\">\n");
-        card.append("<h3>").append(displayName(name));
+        card.append("<div class=\"box ").append(stable ? "accent-red" : "accent-violet").append("\">\n");
+        card.append("<h3><i class=\"fa fa-server\" aria-hidden=\"true\"></i> ").append(displayName(name));
         if (source.getLabel() != null) {
-            card.append(" <span class=\"card-label\">").append(source.getLabel()).append("</span>");
+            card.append(" <span class=\"box-label\">").append(source.getLabel()).append("</span>");
         }
         card.append("</h3>\n");
         if (source.getDescription() != null) {
             card.append("<p>").append(source.getDescription()).append("</p>\n");
         }
 
-        card.append("<ul class=\"card-links\">\n");
+        card.append("<ul class=\"box-links\">\n");
         final File docs = sources.getJbakeContentDestFor(source, "docs");
         if (docs.list().length > 0) {
             card.append(link(name + "/docs/", "fa-book", "Documentation", ""));
@@ -125,24 +125,24 @@ public class VersionsIndex {
                     .filter(language -> !"en".equalsIgnoreCase(language))
                     .sorted()
                     .forEach(language -> translations.append(String.format(
-                            " <a class=\"card-language\" href=\"%s/%s/examples/\" hreflang=\"%s\">%s</a>", name, language, language, language)));
+                            " <a class=\"box-language\" href=\"%s/%s/examples/\" hreflang=\"%s\">%s</a>", name, language, language, language)));
             card.append(link(name + "/examples/", "fa-file-code-o", "Examples", translations.toString()));
         }
 
         if (hasJavadoc(sources, source)) {
-            card.append(link(name + "/javadoc/", "fa-search", "Javadoc", ""));
+            card.append(link(name + "/javadoc/", "fa-list-alt", "Javadoc", ""));
         }
         card.append("</ul>\n</div>\n");
         return card.toString();
     }
 
     private static String apiCard(final Source source) {
-        return String.format("<a class=\"card accent-orange\" href=\"%s/javadoc/\"><h3>%s</h3><p>Javadoc</p></a>%n",
-                source.getName(), displayName(source.getName()));
+        return String.format("<a class=\"box accent-orange\" href=\"%s/javadoc/\"><h3><i class=\"fa %s\" aria-hidden=\"true\"></i> %s</h3><p>Javadoc</p></a>%n",
+                source.getName(), source.getName().startsWith("jakartaee-") ? "fa-cubes" : "fa-cube", displayName(source.getName()));
     }
 
     private static String link(final String href, final String icon, final String text, final String suffix) {
-        return String.format("<li><i class=\"fa fa-fw %s\"></i> <a href=\"%s\">%s</a>%s</li>%n", icon, href, text, suffix);
+        return String.format("<li><i class=\"fa fa-fw %s\" aria-hidden=\"true\"></i> <a href=\"%s\">%s</a>%s</li>%n", icon, href, text, suffix);
     }
 
     private static boolean hasJavadoc(final Sources sources, final Source source) {

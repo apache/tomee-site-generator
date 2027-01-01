@@ -1,0 +1,161 @@
+/* Keeps the look of the site where the defaults of Bootstrap 5 differ. */
+:root {
+  --bs-link-color-rgb: 51, 122, 183;
+  --bs-link-hover-color-rgb: 35, 82, 124;
+}
+
+html {
+  /* the navigation bar covers the top of the page */
+  scroll-padding-top: 90px;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+#main-block {
+  flex: 1 0 auto;
+}
+
+@media (min-width: 1200px) {
+  .container {
+    max-width: 1170px;
+  }
+}
+
+a,
+a:hover {
+  text-decoration: none;
+}
+
+h1 {
+  font-size: 36px;
+}
+
+h2 {
+  font-size: 30px;
+}
+
+h3 {
+  font-size: 24px;
+}
+
+h4 {
+  font-size: 18px;
+}
+
+h5 {
+  font-size: 14px;
+}
+
+.page-header {
+  margin-top: 20px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--light-gray);
+}
+
+pre {
+  padding: 9.5px;
+  font-size: 13px;
+  background-color: var(--code-back);
+}
+
+code {
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+pre code,
+pre code.hljs {
+  padding: 0;
+  background-color: transparent;
+}
+
+nav.navbar .navbar-nav li {
+  margin: 0 0 0 15px;
+}
+
+.no-padding {
+  padding: 0 !important;
+}
+
+.lead {
+  line-height: 1.4;
+}
+
+.btn i {
+  margin: 0;
+  padding: 0 10px 0 0;
+  font-size: 18px;
+  vertical-align: baseline;
+}
+
+.circled-icon {
+  flex: none;
+  width: 39px;
+  height: 39px;
+  padding: 0;
+  line-height: 35px;
+}
+
+/* keeps the second line of a long link next to its icon */
+.box li {
+  position: relative;
+  padding-left: 30px;
+}
+
+.box li .fa {
+  position: absolute;
+  top: 5px;
+  left: 0;
+}
+
+@media (max-width: 767px) {
+  table.tableblock {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+/* Directory tree, see filetree.js */
+@media (min-width: 768px) {
+  .filetree-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    align-items: start;
+  }
+
+  .filetree-layout > * {
+    width: auto;
+  }
+}
+
+.filetree ul {
+  padding-left: 22px;
+  list-style: none;
+}
+
+.filetree > ul {
+  padding-left: 0;
+}
+
+.filetree li {
+  margin-bottom: 4px;
+}
+
+.filetree button {
+  padding: 0;
+  color: inherit;
+  background: none;
+  border: 0;
+}
+
+.filetree button:hover {
+  color: var(--violet);
+}
+
+.filetree button[aria-expanded="false"] + ul {
+  display: none;
+}

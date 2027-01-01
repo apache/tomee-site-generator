@@ -30,6 +30,8 @@
     <commons-configuration.version>1.10</commons-configuration.version>
     <orientdb.version>3.0.37</orientdb.version>
     <!--Plugin Versions-->
+    <frontend-maven.version>2.0.2</frontend-maven.version>
+    <node.version>v26.15.1</node.version>
     <exec-maven.version>1.6.0</exec-maven.version>
     <maven-compiler.version>3.13.0</maven-compiler.version>
     <!--Variables-->
@@ -195,6 +197,47 @@
         <groupId>org.apache.maven.plugins</groupId>
         <artifactId>maven-compiler-plugin</artifactId>
         <version>${maven-compiler.version}</version>
+      </plugin>
+      <plugin>
+        <!-- Bundles the scripts, styles and fonts into target/jbake/assets before JBake runs -->
+        <groupId>com.github.eirslett</groupId>
+        <artifactId>frontend-maven-plugin</artifactId>
+        <version>${frontend-maven.version}</version>
+        <configuration>
+          <installDirectory>target</installDirectory>
+        </configuration>
+        <executions>
+          <execution>
+            <id>install-node</id>
+            <phase>generate-resources</phase>
+            <goals>
+              <goal>install-node-and-npm</goal>
+            </goals>
+            <configuration>
+              <nodeVersion>${node.version}</nodeVersion>
+            </configuration>
+          </execution>
+          <execution>
+            <id>install-packages</id>
+            <phase>generate-resources</phase>
+            <goals>
+              <goal>npm</goal>
+            </goals>
+            <configuration>
+              <arguments>ci --ignore-scripts --no-audit --no-fund</arguments>
+            </configuration>
+          </execution>
+          <execution>
+            <id>bundle-assets</id>
+            <phase>generate-resources</phase>
+            <goals>
+              <goal>npm</goal>
+            </goals>
+            <configuration>
+              <arguments>run build</arguments>
+            </configuration>
+          </execution>
+        </executions>
       </plugin>
       <plugin>
         <groupId>org.codehaus.mojo</groupId>
