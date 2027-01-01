@@ -133,19 +133,19 @@
         <div class="container">
             <div class="row">  
 				<div class="col-md-3">
-                    <div class="info-count">100</div>
+                    <div class="info-count">180</div>
                     <div class="info-title">Contributors</div>
 				</div>
                 <div class="col-md-3">
-                    <div class="info-count">12k</div>
+                    <div class="info-count">14k</div>
                     <div class="info-title">Coffees</div>
 				</div>
                 <div class="col-md-3">
-                    <div class="info-count">800k</div>
+                    <div class="info-count">870k</div>
                     <div class="info-title">Lines of code</div>
 				</div>
                 <div class="col-md-3">
-                    <div class="info-count">16k</div>
+                    <div class="info-count">16.5k</div>
                     <div class="info-title">Commits</div>
 				</div>
 			</div>
