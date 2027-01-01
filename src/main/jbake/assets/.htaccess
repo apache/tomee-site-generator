@@ -200,3 +200,15 @@ Redirect permanent /dev/take-my-code.html https://tomee.apache.org/community/con
 Redirect permanent /dev/validation-keys-audit-report.html https://tomee.apache.org/dev/writing-validation-tests.html
 Redirect permanent /dev/roadmap.html https://tomee.apache.org/community/index.html
 Redirect permanent /dev/cdi-tck-webappsdeployer.html https://tomee.apache.org/community/index.html
+
+# Javadoc of old versions is not published anymore. Classes that no longer exist go to the overview.
+RewriteCond %{DOCUMENT_ROOT}/latest/javadoc/$2 -f
+RewriteRule ^tomee-(7\.0|7\.1|8\.0|9\.0|10\.0)/javadoc/(.+)$ /latest/javadoc/$2 [R=301,L]
+RewriteRule ^tomee-(7\.0|7\.1|8\.0|9\.0|10\.0)/javadoc(/.*)?$ /latest/javadoc/ [R=301,L]
+RewriteCond %{DOCUMENT_ROOT}/microprofile-6.1/javadoc/$2 -f
+RewriteRule ^microprofile-(2\.0|4\.1|5\.0|6\.0)/javadoc/(.+)$ /microprofile-6.1/javadoc/$2 [R=301,L]
+RewriteRule ^microprofile-(2\.0|4\.1|5\.0|6\.0)/javadoc(/.*)?$ /microprofile-6.1/javadoc/ [R=301,L]
+RewriteRule ^jakartaee-(8|9)\.0/javadoc/((javax|jakarta)/.+)$ https://jakarta.ee/specifications/platform/$1/apidocs/$2 [R=301,L]
+RewriteRule ^jakartaee-9\.1/javadoc/(jakarta/.+)$ https://jakarta.ee/specifications/platform/9.1/apidocs/$1 [R=301,L]
+RewriteRule ^jakartaee-(8|9)\.0/javadoc(/.*)?$ https://jakarta.ee/specifications/platform/$1/apidocs/ [R=301,L]
+RewriteRule ^jakartaee-9\.1/javadoc(/.*)?$ https://jakarta.ee/specifications/platform/9.1/apidocs/ [R=301,L]
