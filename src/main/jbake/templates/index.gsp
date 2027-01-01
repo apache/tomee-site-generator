@@ -58,7 +58,7 @@
 		<div class="container">
 			<div class="row d-flex section">
 				<div class="col-md-9 text-center m-auto">
-                        <h3 class="lead muted">Apache TomEE, pronounced “Tommy”, is a Jakarta EE application server extends Apache Tomcat that is assembled from a vanilla Apache Tomcat zip file. We start with Apache Tomcat, add our jars, and zip up the rest.
+                        <h3 class="lead muted">Apache TomEE, pronounced “Tommy”, is a Jakarta EE application server. It extends Apache Tomcat and is assembled from a vanilla Apache Tomcat zip file. We start with Apache Tomcat, add our jars, and zip up the rest.
                             The result is Tomcat plus EE features - TomEE.</h3>
 				</div>
 			</div>
