@@ -1952,3 +1952,87 @@ div.compact > ul > li > p {
 h2 > a, h3 > a, h4 > a {
   padding-top: 155px;
 }
+
+/* Boxes on docs.html and community/index.html */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 24px;
+  margin: 24px 0 48px;
+}
+
+.cards-small {
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+
+.card {
+  display: block;
+  padding: 24px;
+  color: var(--light-black);
+  background: var(--white);
+  border: 1px solid var(--light-gray);
+  border-top: 4px solid var(--card-accent);
+}
+
+.card.accent-violet {
+  --card-accent: var(--violet);
+}
+
+.card.accent-red {
+  --card-accent: var(--red);
+}
+
+.card.accent-orange {
+  --card-accent: var(--orange);
+}
+
+.card h3 {
+  margin: 0 0 12px;
+  font-size: 24px;
+}
+
+.card h3 .fa {
+  margin-right: 6px;
+  color: var(--card-accent);
+}
+
+.card p:last-child,
+.card ul {
+  margin-bottom: 0;
+}
+
+.card ul {
+  padding: 0;
+  list-style: none;
+}
+
+.card-label,
+.card-language {
+  display: inline-block;
+  padding: 2px 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  vertical-align: middle;
+}
+
+.card-label {
+  color: var(--white);
+  background: var(--card-accent);
+}
+
+.card-language {
+  margin-left: 4px;
+  border: 1px solid var(--light-gray);
+  text-transform: uppercase;
+}
+
+.card-links .fa {
+  color: var(--dark-gray);
+}
+
+a.card:hover,
+a.card:focus {
+  color: var(--light-black);
+  text-decoration: none;
+  border-color: var(--card-accent);
+}

@@ -744,7 +744,7 @@ The related CVE numbers are:
 
 This has been fixed in commit 58cdbbef9c77ab2b44870f9d606593b49cde76d9.
 
-Check xref:/properties-listing.adoc[properties configuration] and xref:/ejbd-transport.adoc[Ejbd transport] for more details (tomee.serialization.class.* and tomee.remote.support).
+Check link:../latest/docs/properties-listing.html[properties configuration] and link:../latest/docs/ejbd-transport.html[Ejbd transport] for more details (tomee.serialization.class.* and tomee.remote.support).
 
 === Credit
 

@@ -27,6 +27,10 @@ package org.apache.tomee.website;
  * The simpler we keep this code, the easier that will be (when or if the time is right).
  */
 public class Configuration {
+    private static final String CENTRAL = "https://repo.maven.apache.org/maven2/";
+    private static final String TOMEE_11_LIBRARIES = CENTRAL + "org/apache/tomee/apache-tomee/11.0.0-M2/apache-tomee-11.0.0-M2-plume.zip";
+    private static final String TOMEE_10_LIBRARIES = CENTRAL + "org/apache/tomee/apache-tomee/10.3.0/apache-tomee-10.3.0-plume.zip";
+
     public static Source[] getSources() {
 
         final Source[] jakartaEE10 = {
@@ -242,22 +246,26 @@ public class Configuration {
 //        if (1 == 1) return new Source[0]; // uncomment this line to generate only the main site pages.
         return new Source[]{
                 // TOMEE NEXT
-                new Source("https://github.com/apache/tomee.git", "tomee-project-11.0.0-M2", "tomee-11.0", true).related(microProfile71).related(jakartaEE11).javadoc("^org.apache.(openejb|tomee).*"),
+                new Source("https://github.com/apache/tomee.git", "tomee-project-11.0.0-M2", "tomee-11.0", true).related(microProfile71).related(jakartaEE11).javadoc("^org.apache.(openejb|tomee).*")
+                        .javadocLibraries(TOMEE_11_LIBRARIES).label("Milestone").description("Jakarta EE 11, MicroProfile 7.1, Java 17 or higher. For evaluation only."),
                 // TOMEE CURRENT
-                new Source("https://github.com/apache/tomee.git", "tomee-10.x", "tomee-10.3", false).related(microProfile61).related(jakartaEE10).javadoc("^org.apache.(openejb|tomee).*"),
+                new Source("https://github.com/apache/tomee.git", "tomee-10.x", "tomee-10.3", false).related(microProfile61).related(jakartaEE10).javadoc("^org.apache.(openejb|tomee).*")
+                        .javadocLibraries(TOMEE_10_LIBRARIES).label("Stable").description("Jakarta EE 10, MicroProfile 6.1, Java 17 or higher. For production use."),
             //    new Source("https://github.com/apache/tomee.git", "tomee-9.x", "tomee-9.0", false).related(microProfile5).related(jakartaEE9).javadoc("^org.apache.(openejb|tomee).*"),
            //     new Source("https://github.com/apache/tomee.git", "tomee-8.x", "tomee-8.0", false).related(microProfile2).related(jakartaEE8).javadoc("^org.apache.(openejb|tomee).*"),
             //    new Source("https://github.com/apache/tomee.git", "tomee-7.1.x", "tomee-7.1", false).javadoc("^org.apache.(openejb|tomee).*"),
           //      new Source("https://github.com/apache/tomee.git", "tomee-7.0.x", "tomee-7.0", false).javadoc("^org.apache.(openejb|tomee).*"),
                 // JAKARTA EE
-                new Source("https://github.com/eclipse-ee4j/jakartaee-platform.git", "v11", "jakartaee-11.0").related(jakartaEE11).javadoc("^jakarta.*"),
-                new Source("https://github.com/eclipse-ee4j/jakartaee-platform.git", "v10", "jakartaee-10.0").related(jakartaEE10).javadoc("^jakarta.*"),
+                new Source("https://github.com/eclipse-ee4j/jakartaee-platform.git", "v11", "jakartaee-11.0").related(jakartaEE11).javadoc("^jakarta.*")
+                        .javadocArchive(CENTRAL + "jakarta/platform/jakarta.jakartaee-api/11.0.0/jakarta.jakartaee-api-11.0.0-javadoc.jar"),
+                new Source("https://github.com/eclipse-ee4j/jakartaee-platform.git", "v10", "jakartaee-10.0").related(jakartaEE10).javadoc("^jakarta.*")
+                        .javadocArchive(CENTRAL + "jakarta/platform/jakarta.jakartaee-api/10.0.0/jakarta.jakartaee-api-10.0.0-javadoc.jar"),
             //    new Source("https://github.com/eclipse-ee4j/jakartaee-platform.git", "v9.1", "jakartaee-9.1").related(jakartaEE9).javadoc("^jakarta.*"),
            //     new Source("https://github.com/eclipse-ee4j/jakartaee-platform.git", "v8", "jakartaee-8.0").related(jakartaEE8).javadoc("^javax.*"),
                 // JAVA EE : no git source for v7 or less, javadoc is at https://docs.oracle.com/javaee/7/api/
                 // MICRO PROFILE
-                new Source("https://github.com/eclipse/microprofile.git", "7.1", "microprofile-7.1").related(microProfile71).javadoc("^org.eclipse.microprofile.*"),
-                new Source("https://github.com/eclipse/microprofile.git", "6.1", "microprofile-6.1").related(microProfile61).javadoc("^org.eclipse.microprofile.*"),
+                new Source("https://github.com/eclipse/microprofile.git", "7.1", "microprofile-7.1").related(microProfile71).javadoc("^org.eclipse.microprofile.*").javadocLibraries(TOMEE_11_LIBRARIES),
+                new Source("https://github.com/eclipse/microprofile.git", "6.1", "microprofile-6.1").related(microProfile61).javadoc("^org.eclipse.microprofile.*").javadocLibraries(TOMEE_10_LIBRARIES),
                // new Source("https://github.com/eclipse/microprofile.git", "6.0", "microprofile-6.0").related(microProfile6).javadoc("^org.eclipse.microprofile.*"),
                // new Source("https://github.com/eclipse/microprofile.git", "5.0", "microprofile-5.0").related(microProfile5).javadoc("^org.eclipse.microprofile.*"),
            //     new Source("https://github.com/eclipse/microprofile.git", "4.1", "microprofile-4.1").related(microProfile4).javadoc("^org.eclipse.microprofile.*"),

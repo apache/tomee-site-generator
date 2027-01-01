@@ -8,7 +8,7 @@ The Apache TomEE PMC does not endorse or recommend any of the products or servic
 We love all our supporters equally.
 
 Want to be added to this page?
-xref:add-my-offering.adoc[See here.]
+xref:community/commercial.adoc#_i_want_to_be_added_there[See here.]
 
 == Tomitribe
 

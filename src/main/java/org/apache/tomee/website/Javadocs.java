@@ -19,7 +19,6 @@ package org.apache.tomee.website;
 import org.apache.openejb.loader.Files;
 import org.apache.openejb.loader.IO;
 import org.apache.openejb.util.Join;
-import org.apache.openejb.util.Pipe;
 
 import java.io.File;
 import java.io.IOException;
@@ -91,32 +90,10 @@ public class Javadocs {
         // This part will be completed later when the perform stage is executed
         source.addPerform(() -> {
             final File javadocOutput = sources.getGeneratedDestFor(source, "javadoc");
-            final ProcessBuilder cmd = new ProcessBuilder(
-                    getJavadocCommand().getAbsolutePath(),
-                    "-tag", "example.en:a:Examples (en):",
-                    "-tag", "example.es:a:Examples (es):",
-                    "-tag", "example.pt:a:Examples (pt):",
-                    "-sourcepath", javaSources.getAbsolutePath(),
-                    "-d", javadocOutput.getAbsolutePath(),
-                    "-encoding", "utf-8"
-            );
-
-            Stream.of(javaSources.listFiles())
-                    .filter(File::isDirectory)
-                    .forEach(file -> {
-                        cmd.command().add("-subpackages");
-                        cmd.command().add(file.getName());
-                    });
-
-            try {
-                final Process process = cmd.start();
-                Pipe.pipe(process);
-                process.waitFor();
-            } catch (IOException e) {
-                throw new IllegalStateException("Command failed");
-            } catch (InterruptedException e) {
-                Thread.interrupted();
-                throw new IllegalStateException("Command failed");
+            if (source.getJavadocArchive() != null) {
+                JavadocTool.extract(source.getJavadocArchive(), sources.getRepos(), javadocOutput);
+            } else {
+                JavadocTool.generate(source, sources.getRepos(), javaSources, javadocOutput);
             }
 
             final String favicon = getFavicon(source);

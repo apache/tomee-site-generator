@@ -72,6 +72,9 @@ public class Source {
     private Filter javadocFilter = new Filter(".*/src/main/java/.*", ".*/(tck|itests|examples|archetype-resources|.*-example)/.*");
     private Pattern javadocPackages;
     private String version;
+    private String description;
+    private String javadocLibraries;
+    private String javadocArchive;
 
     /**
      * This allows us to attach a handful of finishing actions to
@@ -189,6 +192,54 @@ public class Source {
 
     public Source label(final String label) {
         this.label = label;
+        return this;
+    }
+
+    /**
+     * One line that says what this version implements. Shown on docs.html.
+     */
+    public Source description(final String description) {
+        this.description = description;
+        return this;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    /**
+     * URL of a zip whose jars are the classpath for the javadoc tool. Since Java 9
+     * the tool fails if it cannot resolve the types that the sources use.
+     */
+    public Source javadocLibraries(final String url) {
+        this.javadocLibraries = url;
+        return this;
+    }
+
+    public String getJavadocLibraries() {
+        return javadocLibraries;
+    }
+
+    /**
+     * URL of a javadoc jar to publish as it is, instead of generating the javadoc from the sources.
+     */
+    public Source javadocArchive(final String url) {
+        this.javadocArchive = url;
+        return this;
+    }
+
+    public String getJavadocArchive() {
+        return javadocArchive;
+    }
+
+    /**
+     * Uses the javadoc settings of the given source for this one.
+     */
+    public Source javadocFrom(final Source source) {
+        this.javadocFilter = source.javadocFilter;
+        this.javadocPackages = source.javadocPackages;
+        this.javadocLibraries = source.javadocLibraries;
+        this.javadocArchive = source.javadocArchive;
         return this;
     }
 

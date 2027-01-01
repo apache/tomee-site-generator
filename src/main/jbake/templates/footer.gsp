@@ -42,7 +42,7 @@
 							</ul>
 						</div>
 						<div class="col-sm-3 text-center-mobile">
-							<h5><a href="<%if (content.rootpath) {%>${content.rootpath}<% } else { %><% }%>security/index.html" class="white">Security</a></h5>
+							<h5><a href="<%if (content.rootpath) {%>${content.rootpath}<% } else { %><% }%>security/security.html" class="white">Security</a></h5>
 							<ul class="list-unstyled">
 								<li><a href="https://apache.org/security" target="_blank" class="regular light-white">Apache Security</a></li>
 								<li><a href="https://apache.org/security/projects.html" target="_blank" class="regular light-white">Security Projects</a></li>
@@ -71,10 +71,10 @@
 	<!-- Holder for mobile navigation -->
 	<div class="mobile-nav">
         <ul>
-          <li><a hef="<%if (content.rootpath) {%>${content.rootpath}<% } else { %><% }%>latest/docs/admin/index.html">Administrators</a>
-          <li><a hef="<%if (content.rootpath) {%>${content.rootpath}<% } else { %><% }%>latest/docs/developer/index.html">Developers</a>
-          <li><a hef="<%if (content.rootpath) {%>${content.rootpath}<% } else { %><% }%>latest/docs/advanced/index.html">Advanced</a>
-          <li><a hef="<%if (content.rootpath) {%>${content.rootpath}<% } else { %><% }%>community/index.html">Community</a>
+          <li><a href="<%if (content.rootpath) {%>${content.rootpath}<% } else { %><% }%>latest/docs/admin/index.html">Administrators</a>
+          <li><a href="<%if (content.rootpath) {%>${content.rootpath}<% } else { %><% }%>latest/docs/developer/index.html">Developers</a>
+          <li><a href="<%if (content.rootpath) {%>${content.rootpath}<% } else { %><% }%>latest/docs/advanced/index.html">Advanced</a>
+          <li><a href="<%if (content.rootpath) {%>${content.rootpath}<% } else { %><% }%>community/index.html">Community</a>
         </ul>
 		<a href="#" class="close-link"><i class="arrow_up"></i></a>
 	</div>
