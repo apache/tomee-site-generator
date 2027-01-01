@@ -157,6 +157,19 @@ Checkout the release tools using git from https://github.com/apache/tomee-releas
 
 Double check that the tests and (optionally) the TCK passes. If so, go ahead with
 
+*TomEE 11.x (`main`)*, from the repository root:
+
+[source,bash]
+----
+mvn clean install release:prepare -DskipTests=true -Pmy_profile -DreleaseVersion=VERSION
+----
+
+`-DreleaseVersion` activates the `release-examples` profile. To enter the release version interactively, use `-Pmy_profile,release-examples` instead.
+Without the profile, the examples outside the normal build keep the old version.
+Do not pass `no-examples` yourself, the release plugin sets it for its forked build.
+
+*TomEE 10.x (`tomee-10.x`)*:
+
 [source,bash]
 ----
 mvn clean install release:prepare -DskipTests=true -Pmy_profile
@@ -167,6 +180,15 @@ The `release:prepare` will ask some interactive questions, which need to be answ
 This command will create a tag and update the POM files accordingly to the release and the next development iteration.
 
 During this process a `release.properties` is created in the project root, which you should copy to a save location in case something goes wrong.
+
+On `main`, check for stale versions before you continue. CI runs the same check, but only after the push:
+
+[source,bash]
+----
+python3 .github/scripts/check-versions.py
+----
+
+It checks all tracked POMs, including those outside the normal build, and lists every stale version.
 
 === Deploy to Nexus Staging Area
 
