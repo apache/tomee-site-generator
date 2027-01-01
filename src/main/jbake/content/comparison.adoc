@@ -4,159 +4,116 @@
 :jbake-type: page
 :jbake-status: published
 :icons: font
-:y: icon:check[role="green"]
-:n: icon:times[role="red"]
+:y: icon:check[role="green",title="Included"]
 
-== [[versions]] Main differences between versions
+Apache TomEE adds Jakarta EE and MicroProfile to Apache Tomcat.
+Choose a version for the Jakarta EE level you need, and a flavor for the features you need.
 
-Apache TomEE is an open source software implementation of the Jakarta EE (formally Java EE) technologies. +
-Different versions of Apache TomEE are available for different versions of the specifications. +
-The mapping between the specifications and the respective Apache TomEE versions is:
+== [[flavors]] Flavors
 
-[options="header",cols="5*1,2"]
+When in doubt, choose TomEE Plume.
+
+++++
+<div class="boxes boxes-small">
+  <div class="box accent-orange flavour-webprofile">
+    <div class="flavour-icon" aria-hidden="true">W</div>
+    <h3>WebProfile</h3>
+    <p>Tomcat plus the Jakarta EE Web Profile: CDI, EJB, JPA, REST, JSON, Faces, Security and more.</p>
+  </div>
+  <div class="box flavour-microprofile">
+    <div class="flavour-icon" aria-hidden="true">M</div>
+    <h3>MicroProfile</h3>
+    <p>WebProfile plus MicroProfile: Config, Health, Fault Tolerance, JWT, OpenAPI, Telemetry and the Rest Client.</p>
+  </div>
+  <div class="box accent-violet flavour-plus">
+    <div class="flavour-icon" aria-hidden="true">+</div>
+    <h3>Plus</h3>
+    <p>MicroProfile plus messaging, batch, connectors and SOAP web services.</p>
+  </div>
+  <div class="box accent-red flavour-plume">
+    <div class="flavour-icon" aria-hidden="true">P</div>
+    <h3>Plume</h3>
+    <p>Plus with EclipseLink added for JPA, and Mojarra instead of MyFaces.</p>
+  </div>
+</div>
+++++
+
+== [[versions]] Versions
+
+[options="header",cols="2,2,2,2,2,3"]
 |===
-|TomEE version|Based on Tomcat|Java{nbsp}SE version|Micro{nbsp}Profile version|Jakarta{nbsp}EE version|Full list of specifications versions and implementations choices
-|10.x  |10.1.x|17|6.0|10.0|xref:tomee-10.0/docs/comparison.adoc#specifications[specifications versions] xref:tomee-10.0/docs/comparison.adoc#implementations[implementations details]
-| 9.x  |10.0.x|11|5.0| 9.1|xref:tomee-9.0/docs/comparison.adoc#specifications[specifications versions] xref:tomee-9.0/docs/comparison.adoc#implementations[implementations details]
-| 8.x  | 9.0.x| 8|2.0| 8.0|xref:tomee-8.0/docs/comparison.adoc#specifications[specifications versions] xref:tomee-8.0/docs/comparison.adoc#implementations[implementations details]
-| 7.1.x| 8.5.x|7 or 8|1.4| 7.0|xref:tomee-7.1/docs/comparison.adoc#specifications[specifications versions] xref:tomee-7.1/docs/comparison.adoc#implementations[implementations details]
-| 7.0.x| 8.5.x|7 or 8|{n}| 7.0|xref:tomee-7.0/docs/comparison.adoc#specifications[specifications versions] xref:tomee-7.0/docs/comparison.adoc#implementations[implementations details]
-|===
-
-Tomcat supports only a subset of Jakarta EE while TomEE is fully compliant (see tables below).
-
-== [[flavors]] Synthesis of differences between flavors
-
-Apache TomEE has four distributions, each supporting a slightly different set of technologies and aimed to give you a choice in what you want included out-of-the-box. When in doubt, choose Apache TomEE Plume.
-
-[options="header",cols="7,5*^0"]
-|===
-||Tomcat|TomEE WebProfile|TomEE MicroProfile|TomEE Plus|TomEE Plume
-|*HTTP Request processing and Response:* +
-Jakarta Servlet, Server Pages (JSP), Expression Language (EL), +
-Annotations, Authentication (JASPIC), WebSocket, ... |{y}|{y}|{y}|{y}|{y}
-|*Data Persistence (ORM), Web Services and more:* +
-Enterprise Beans (EJB), Contexts and Dependency Injection (CDI),
-Data Persistence (JPA), Standard Tag Library (JSTL) *, Faces (JSF),
-Transactions (JTA), RESTful Web Services (JAX-RS, JSON, JAXB), ... ||{y}|{y}|{y}|{y}
-|*Microservices architecture:* +
-MicroProfile Config, Fault Tolerance, Health, Metrics, OpenAPI, OpenTracing,
-Type-safe Rest Client, ...|||{y}|{y}|{y}
-|*Other features:* +
-Jakarta Authorization (JACC), Batch, Concurrency, Connectors, +
-Messaging (JMS), SOAP Web Services (JAX-WS, JWS, SAAJ), ... ||||{y}|{y}
-|Jakarta Faces (JSF) implementation||MyFaces|MyFaces|MyFaces|*Mojarra*
-|Jakarta Persistence (JPA) implementation(s)||OpenJPA|OpenJPA|OpenJPA|OpenJPA, *EclipseLink*
+|TomEE |Jakarta EE |MicroProfile |Tomcat |Java |Exact versions of all specifications
+|11.0 (milestone) |11 |7.1 |11.0 |17 or higher |link:tomee-11.0/docs/comparison.html[TomEE 11.0]
+|10.3 |10 |6.1 |10.1 |17 or higher |link:tomee-10.3/docs/comparison.html[TomEE 10.3]
 |===
 
-* Please note that Tomcat does not ship with the jars for Standard Tag Library (JSTL) nor the security.enterprise.* packages.
+TomEE 9 and older are link:download-discontinued.html[discontinued]. They supported Jakarta EE 9.1 (link:tomee-9.0/docs/comparison.html[TomEE 9]), Jakarta EE 8 (link:tomee-8.0/docs/comparison.html[TomEE 8]) and Java EE 7 (link:tomee-7.1/docs/comparison.html[TomEE 7.1], link:tomee-7.0/docs/comparison.html[TomEE 7.0]).
 
-== [[specifications]] Detailed list of Jakarta EE and MicroProfile specifications
+== [[specifications]] Specifications and implementations
 
-[options="header",cols="5,5*^1"]
+[[implementations]]
+This table is for TomEE 10.3 and 11.0.
+
+[.comparison,options="header",cols="5,5,5*^2"]
 |===
-||Tomcat|TomEE WebProfile|TomEE MicroProfile|TomEE Plus|TomEE Plume
-// TOMCAT
-|https://jakarta.ee/specifications/annotations/[Jakarta Annotations^]|{y}|{y}|{y}|{y}|{y}
-|https://jakarta.ee/specifications/authentication/[Jakarta Authentication^] (JASPIC)|{y}|{y}|{y}|{y}|{y}
-|https://jakarta.ee/specifications/debugging/[Jakarta Debugging Support for Other Languages^]|{y}|{y}|{y}|{y}|{y}
-|https://jakarta.ee/specifications/servlet/[Jakarta Servlet^]|{y}|{y}|{y}|{y}|{y}
-|https://jakarta.ee/specifications/pages/[Jakarta Server Pages^] (JSP)|{y}|{y}|{y}|{y}|{y}
-|https://jakarta.ee/specifications/expression-language/[Jakarta Expression Language^] (EL)|{y}|{y}|{y}|{y}|{y}
-|https://jakarta.ee/specifications/websocket/[Jakarta WebSocket^]|{y}|{y}|{y}|{y}|{y}
-// WEB PROFILE
-|https://jakarta.ee/specifications/webprofile/[Jakarta Web Profile specifications^]||{y}|{y}|{y}|{y}
-|https://jakarta.ee/specifications/activation/[Jakarta Activation^]||{y}|{y}|{y}|{y}
-|https://jakarta.ee/specifications/bean-validation/[Jakarta Bean Validation^]||{y}|{y}|{y}|{y}
-|https://jakarta.ee/specifications/cdi/[Jakarta Contexts and Dependency Injection^] (CDI)||{y}|{y}|{y}|{y}
-|https://jakarta.ee/specifications/dependency-injection/[Jakarta Dependency Injection^] (@Inject)||{y}|{y}|{y}|{y}
-|https://jakarta.ee/specifications/enterprise-beans/[Jakarta Enterprise Beans^] (EJB)||{y}|{y}|{y}|{y}
-|https://jakarta.ee/specifications/faces/[Jakarta Faces^] (JSF)||{y}|{y}|{y}|{y}
-|https://jakarta.ee/specifications/interceptors/[Jakarta Interceptors^]||{y}|{y}|{y}|{y}
-|https://jakarta.ee/specifications/jsonb/[Jakarta JSON Binding^] (JSON-B)||{y}|{y}|{y}|{y}
-|https://jakarta.ee/specifications/jsonp/[Jakarta JSON Processing^] (JSON-P)||{y}|{y}|{y}|{y}
-|https://jakarta.ee/specifications/mail/[Jakarta Mail^] (JavaMail)||{y}|{y}|{y}|{y}
-|https://jakarta.ee/specifications/managedbeans/[Jakarta Managed Beans^]||{y}|{y}|{y}|{y}
-|https://jakarta.ee/specifications/persistence/[Jakarta Persistence^] (JPA)||{y}|{y}|{y}|{y}
-|https://jakarta.ee/specifications/restful-ws/[Jakarta RESTful Web Services^] (JAX-RS)||{y}|{y}|{y}|{y}
-|https://jakarta.ee/specifications/security/[Jakarta Security^] (Enterprise Security) *||{y}|{y}|{y}|{y}
-|https://jakarta.ee/specifications/tags/[Jakarta Standard Tag Library^] (JSTL) *||{y}|{y}|{y}|{y}
-|https://jakarta.ee/specifications/transactions/[Jakarta Transactions^] (JTA)||{y}|{y}|{y}|{y}
-|https://jakarta.ee/specifications/xml-binding/[Jakarta XML Binding^] (JAXB)||{y}|{y}|{y}|{y}
-// MICRO PROFILE
-|https://microprofile.io/[MicroProfile specifications^]|||{y}|{y}|{y}
-|MicroProfile Config|||{y}|{y}|{y}
-|MicroProfile Fault Tolerance|||{y}|{y}|{y}
-|MicroProfile Health|||{y}|{y}|{y}
-|MicroProfile JWT Authentication|||{y}|{y}|{y}
-|MicroProfile Metrics|||{y}|{y}|{y}
-|MicroProfile OpenAPI|||{y}|{y}|{y}
-|MicroProfile OpenTracing|||{y}|{y}|{y}
-|MicroProfile Rest Client|||{y}|{y}|{y}
-// FULL EE
-|https://jakarta.ee/specifications/[Jakarta EE specifications^]||||{y}|{y}
-|https://jakarta.ee/specifications/authorization/[Jakarta Authorization^] (JACC)||||{y}|{y}
-|https://jakarta.ee/specifications/batch/[Jakarta Batch^] (JBatch)||||{y}|{y}
-|https://jakarta.ee/specifications/concurrency/[Jakarta Concurrency^]||||{y}|{y}
-|https://jakarta.ee/specifications/connectors/[Jakarta Connectors^]||||{y}|{y}
-|https://jakarta.ee/specifications/enterprise-ws/[Jakarta Enterprise Web Services^]||||{y}|{y}
-|https://jakarta.ee/specifications/messaging/[Jakarta Messaging^] (JMS)||||{y}|{y}
-|https://jakarta.ee/specifications/soap-attachments/[Jakarta SOAP with Attachments^] (SAAJ)||||{y}|{y}
-|https://jakarta.ee/specifications/web-services-metadata/[Jakarta Web Services Metadata^] (JWS)||||{y}|{y}
-|https://jakarta.ee/specifications/xml-web-services/[Jakarta XML Web Services^] (JAX-WS)||||{y}|{y}
-// IMPLEMENTATIONS
-|Jakarta Faces (JSF) implementation||MyFaces|MyFaces|MyFaces|*Mojarra*
-|Jakarta Persistence (JPA) implementation(s)||OpenJPA|OpenJPA|OpenJPA|OpenJPA, *EclipseLink*
-|===
+|Specification |Implementation in TomEE |Tomcat |Web&#173;Profile |Micro&#173;Profile |Plus |Plume
 
-* Please note that Tomcat does not ship with the jars for Standard Tag Library (JSTL) nor the security.enterprise.* packages.
+7+h|Web
+|https://jakarta.ee/specifications/servlet/[Jakarta Servlet] |https://tomcat.apache.org/[Apache Tomcat] |{y} |{y} |{y} |{y} |{y}
+|https://jakarta.ee/specifications/pages/[Jakarta Pages] (JSP) |https://tomcat.apache.org/[Apache Tomcat] |{y} |{y} |{y} |{y} |{y}
+|https://jakarta.ee/specifications/expression-language/[Jakarta Expression Language] (EL) |https://tomcat.apache.org/[Apache Tomcat] |{y} |{y} |{y} |{y} |{y}
+|https://jakarta.ee/specifications/websocket/[Jakarta WebSocket] |https://tomcat.apache.org/[Apache Tomcat] |{y} |{y} |{y} |{y} |{y}
+|https://jakarta.ee/specifications/authentication/[Jakarta Authentication] (JASPIC) |https://tomcat.apache.org/[Apache Tomcat] |{y} |{y} |{y} |{y} |{y}
+|https://jakarta.ee/specifications/annotations/[Jakarta Annotations] |https://tomcat.apache.org/[Apache Tomcat] |{y} |{y} |{y} |{y} |{y}
+|https://jakarta.ee/specifications/debugging/[Jakarta Debugging Support for Other Languages] |https://tomcat.apache.org/[Apache Tomcat] |{y} |{y} |{y} |{y} |{y}
 
-== [[implementations]] Implementations of Jakarta EE and MicroProfile features in TomEE
+7+h|Jakarta EE Web Profile
+|https://jakarta.ee/specifications/cdi/[Jakarta Contexts and Dependency Injection] (CDI) |https://openwebbeans.apache.org/[Apache OpenWebBeans] | |{y} |{y} |{y} |{y}
+|https://jakarta.ee/specifications/dependency-injection/[Jakarta Dependency Injection] (@Inject) |https://openwebbeans.apache.org/[Apache OpenWebBeans] | |{y} |{y} |{y} |{y}
+|https://jakarta.ee/specifications/interceptors/[Jakarta Interceptors] |https://openwebbeans.apache.org/[Apache OpenWebBeans] | |{y} |{y} |{y} |{y}
+|https://jakarta.ee/specifications/enterprise-beans/[Jakarta Enterprise Beans] (EJB) |Apache TomEE (OpenEJB) | |{y} |{y} |{y} |{y}
+|https://jakarta.ee/specifications/persistence/[Jakarta Persistence] (JPA) |https://openjpa.apache.org/[Apache OpenJPA]; Plume also has https://www.eclipse.org/eclipselink/[EclipseLink] | |{y} |{y} |{y} |{y}
+|https://jakarta.ee/specifications/data/[Jakarta Data] (since TomEE 11) |Apache TomEE | |{y} |{y} |{y} |{y}
+|https://jakarta.ee/specifications/transactions/[Jakarta Transactions] (JTA) |Apache Geronimo Transaction Manager | |{y} |{y} |{y} |{y}
+|https://jakarta.ee/specifications/restful-ws/[Jakarta RESTful Web Services] (JAX-RS) |https://cxf.apache.org/[Apache CXF] | |{y} |{y} |{y} |{y}
+|https://jakarta.ee/specifications/jsonb/[Jakarta JSON Binding] (JSON-B) |https://johnzon.apache.org/[Apache Johnzon] | |{y} |{y} |{y} |{y}
+|https://jakarta.ee/specifications/jsonp/[Jakarta JSON Processing] (JSON-P) |https://johnzon.apache.org/[Apache Johnzon] | |{y} |{y} |{y} |{y}
+|https://jakarta.ee/specifications/faces/[Jakarta Faces] (JSF) |https://myfaces.apache.org/[Apache MyFaces]; Plume has https://projects.eclipse.org/projects/ee4j.mojarra[Eclipse Mojarra] instead | |{y} |{y} |{y} |{y}
+|https://jakarta.ee/specifications/tags/[Jakarta Standard Tag Library] (JSTL) |https://tomcat.apache.org/taglibs.html[Apache Standard Taglib] | |{y} |{y} |{y} |{y}
+|https://jakarta.ee/specifications/bean-validation/[Jakarta Validation] |https://bval.apache.org/[Apache BVal] | |{y} |{y} |{y} |{y}
+|https://jakarta.ee/specifications/security/[Jakarta Security] |Apache TomEE | |{y} |{y} |{y} |{y}
+|https://jakarta.ee/specifications/concurrency/[Jakarta Concurrency] |Apache TomEE | |{y} |{y} |{y} |{y}
+|https://jakarta.ee/specifications/managedbeans/[Jakarta Managed Beans] (until TomEE 10) |Apache TomEE | |{y} |{y} |{y} |{y}
 
-[options="header",cols="1,1"]
-|===
-|Specifications|Implementations included by TomEE
-|Jakarta Servlet, Server Pages (JSP), Expression Language (EL), +
-Jakarta Annotations, Authentication (JASPIC), WebSocket, ... |
-https://tomcat.apache.org/[Apache Tomcat^]
-|Jakarta{nbsp}Standard{nbsp}Tag{nbsp}Library{nbsp}(JSTL)|https://tomcat.apache.org/taglibs.html[Apache Standard Taglib Implementation^]
-|Jakarta Faces (JSF)|
-https://myfaces.apache.org/[Apache MyFaces^] *(shipped in all TomEE flavors except Plume)* +
-https://projects.eclipse.org/projects/ee4j.mojarra[Eclipse Mojarra^] *(shipped in TomEE Plume)*
-|Jakarta Contexts and Dependency Injection (CDI)|https://openwebbeans.apache.org/[Apache OpenWebBeans^]
-|Jakarta Enterprise Beans (EJB)|https://openejb.apache.org/[Apache OpenEJB^]
-|Jakarta Transactions (JTA)|Apache{nbsp}Geronimo{nbsp}Transaction{nbsp}Manager
-|Jakarta Persistence (JPA)|
-https://openjpa.apache.org/[Apache OpenJPA^] (shipped in all TomEE flavors) +
-https://www.eclipse.org/eclipselink/[EclipseLink^] *(shipped in TomEE Plume)*
-|Jakarta Bean Validation|
-https://bval.apache.org/[Apache BVal^]
-|Web Services|https://cxf.apache.org/[Apache CXF^]
-|Jakarta JSON Binding (JSON-B), +
-Jakarta JSON Processing (JSON-P)|
-https://johnzon.apache.org/[Apache Johnzon^]
-|Jakarta XML Binding (JAXB)|https://projects.eclipse.org/projects/ee4j.jaxb-impl[Eclipse Implementation of JAXB^]
-|Jakarta Mail (JavaMail)|Apache Geronimo JavaMail
-|MicroProfile|
-Apache Geronimo MicroProfile *(ok only with TomEE 7.1.x and 8.x)* +
-https://smallrye.io/[SmallRye MicroProfile^] *(ok with TomEE 9.x and later)*
-|Jakarta Batch (JBatch)|https://geronimo.apache.org/batchee/[Apache BatchEE^]
-|Jakarta Messaging (JMS)|https://activemq.apache.org/[Apache ActiveMQ^]
+7+h|Also in every TomEE flavor
+|https://jakarta.ee/specifications/mail/[Jakarta Mail] (JavaMail) |Apache Geronimo Mail | |{y} |{y} |{y} |{y}
+|https://jakarta.ee/specifications/xml-binding/[Jakarta XML Binding] (JAXB) |https://projects.eclipse.org/projects/ee4j.jaxb-impl[Eclipse Implementation of JAXB] | |{y} |{y} |{y} |{y}
+
+7+h|MicroProfile
+|https://microprofile.io/specifications/config/[MicroProfile Config] |https://smallrye.io/[SmallRye] | | |{y} |{y} |{y}
+|https://microprofile.io/specifications/fault-tolerance/[MicroProfile Fault Tolerance] |https://smallrye.io/[SmallRye] | | |{y} |{y} |{y}
+|https://microprofile.io/specifications/health/[MicroProfile Health] |https://smallrye.io/[SmallRye] | | |{y} |{y} |{y}
+|https://microprofile.io/specifications/jwt/[MicroProfile JWT Authentication] |Apache TomEE | | |{y} |{y} |{y}
+|https://microprofile.io/specifications/open-api/[MicroProfile OpenAPI] |https://smallrye.io/[SmallRye] | | |{y} |{y} |{y}
+|https://microprofile.io/specifications/rest-client/[MicroProfile Rest Client] |https://cxf.apache.org/[Apache CXF] | | |{y} |{y} |{y}
+|https://microprofile.io/specifications/telemetry/[MicroProfile Telemetry] |https://smallrye.io/[SmallRye] | | |{y} |{y} |{y}
+|https://microprofile.io/specifications/metrics/[MicroProfile Metrics] (until TomEE 10) |https://smallrye.io/[SmallRye] | | |{y} |{y} |{y}
+
+7+h|More of Jakarta EE
+|https://jakarta.ee/specifications/messaging/[Jakarta Messaging] (JMS) |https://activemq.apache.org/[Apache ActiveMQ] | | | |{y} |{y}
+|https://jakarta.ee/specifications/batch/[Jakarta Batch] |https://geronimo.apache.org/batchee/[Apache BatchEE] | | | |{y} |{y}
+|https://jakarta.ee/specifications/connectors/[Jakarta Connectors] (JCA) |Apache Geronimo Connector | | | |{y} |{y}
+|https://jakarta.ee/specifications/authorization/[Jakarta Authorization] (JACC) |Apache TomEE | | | |{y} |{y}
+|https://jakarta.ee/specifications/xml-web-services/[Jakarta XML Web Services] (JAX-WS) |https://cxf.apache.org/[Apache CXF] | | | |{y} |{y}
+|https://jakarta.ee/specifications/web-services-metadata/[Jakarta Web Services Metadata] (JWS) |https://cxf.apache.org/[Apache CXF] | | | |{y} |{y}
+|https://jakarta.ee/specifications/enterprise-ws/[Jakarta Enterprise Web Services] |https://cxf.apache.org/[Apache CXF] | | | |{y} |{y}
+|https://jakarta.ee/specifications/soap-attachments/[Jakarta SOAP with Attachments] (SAAJ) |Eclipse Implementation of SAAJ | | | |{y} |{y}
 |===
 
-In bold : Implementations that differ between flavors or between versions
+== [[Compatibility]] Use other implementations
 
-== [[Compatibility]] Compatibility with other implementations
+TomEE doesn't include these, but you can use them in your application:
 
-[options="header",cols="1,1"]
-|===
-|Specifications|Implementations alternatives +
-//(see icons for compatibilities with TomEE)
-|Jakarta Persistence (JPA)|https://hibernate.org/orm/[Hibernate ORM^] {y} +
-|Jakarta MVC|
-https://eclipse-ee4j.github.io/krazo/[Eclipse Krazo^] {y} *(ok with TomEE 8.x and later)* +
-|Other containers (CDI, EJB, JTA, etc.) and frameworks|
-https://spring.io/[Spring^] {y} +
-|===
-
-* Please note that TomEE does not ship with the jars for Hibernate, Jersey, Krazo, Spring.
+* https://hibernate.org/orm/[Hibernate ORM] for Jakarta Persistence
+* https://eclipse-ee4j.github.io/krazo/[Eclipse Krazo] for Jakarta MVC
+* https://spring.io/[Spring]
