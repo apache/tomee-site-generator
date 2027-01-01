@@ -43,7 +43,7 @@ IMPORTANT: Apache TomEE 11.0.0-M2 is a milestone release intended for evaluation
 - link:10.3.0/release-notes.html[Release Notes]
 - link:10.3.0/migration-guide.html[Migration Guide]
 
-IMPORTANT: As a community-driven project, Apache TomEE relies on the support of contributors like you. With limited resources, we need your help to ensure its continued development. https://tomee.apache.org/community/contributing/contribution-tips.html[Join us today] and contribute your skills, ideas and resources to strengthen the future development of Apache TomEE.
+IMPORTANT: As a community-driven project, Apache TomEE relies on the support of contributors like you. With limited resources, we need your help to ensure its continued development. link:community/contributing/[Join us today] and contribute your skills, ideas and resources to strengthen the future development of Apache TomEE.
 
 [cols="2,4*^1",options="header"]
 |===

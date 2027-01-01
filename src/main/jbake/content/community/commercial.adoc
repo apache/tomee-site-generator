@@ -7,7 +7,7 @@ This page is dedicated to companies offering products and services around or inc
 
 The Apache TomEE PMC does not endorse or recommend any of the products or services on this page. We love all our supporters equally.
 
-Want to be added to this page? See at the bottom.
+Want to be added to this page? <<add,See below>>.
 
 == Tomitribe
 
@@ -18,13 +18,14 @@ https://www.tomitribe.com[Tomitribe] is a company created by several founding me
 
 https://www.managecat.com[ManageCat] is a cloud management and service platform for Apache Tomcat and Apache TomEE servers. Involving with a lot of Apache Java EE projects, we want to transfer not only our knowledge about Apache TomEE and also other Java EE technologies including JPA, EJB, CDI, JSF, JSTL, JTA, JMS. We will help our customers to develop and deploy their production based Java EE applications smoothly.
 
-== I want to be added there
+[[add]]
+== Add your company
 
-To be listed in the Commercial Support send a xref:../security/support.adoc[mail] to the Apache TomEE PMC with a description of your offerings and the text you would like to have added.
+To be listed in the Commercial Support send a xref:support.adoc#mailing-lists[mail] to the Apache TomEE PMC with a description of your offerings and the text you would like to have added.
 
 == Policy for additions
 The Apache TomEE PMC does not and cannot endorse or recommend any products or services.
 
 All submitted information must be factual and informational in nature and not be a marketing statement. Statements that promote your products and services over other offerings on the page will not be tolerated and will be removed. Such marketing statements can be added to your own pages on your own site.
 
-When in doubt, email the Apache TomEE PMC list (see xref:../security/support.adoc[Mailing Lists]) and ask. We are happy to help.
+When in doubt, email the Apache TomEE PMC list (see xref:support.adoc#mailing-lists[Mailing Lists]) and ask. We are happy to help.

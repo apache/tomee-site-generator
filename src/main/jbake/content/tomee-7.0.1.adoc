@@ -4,7 +4,7 @@
 
 The Apache TomEE community is proud to announce the release of xref:tomee-7.0.1.adoc[Apache TomEE 7.0.1], which is based on http://tomcat.apache.org/tomcat-8.5-doc/index.html[Apache Tomcat 8.5.3] and mainly aims to fix a security issue found in Tomcat 8.5.2.
 
-Please feel free to check out and xref:contribute.adoc[contribute to the developer branch] - We are always interested in any help from the community that we can get.
+Please feel free to check out and xref:community/contributing/index.adoc[contribute to the developer branch] - We are always interested in any help from the community that we can get.
 
 This version is not certified and is provided to the community as a milestone preview of the current development version.
 It is however an extremly well tested version.
@@ -45,4 +45,4 @@ A complete xref:tomee-7.0.1-release-notes.adoc[Changelog] can be viewed here:
 xref:tomee-7.0.1-release-notes.adoc[tomee-7.0.1-release-notes.html]
 
 Please feel free to jump in feet first and xref:docs.adoc[get started with TomEE].
-You will nearly always find someone to help you on one of our xref:support.adoc[support channels].
+You will nearly always find someone to help you on one of our xref:community/support.adoc[support channels].

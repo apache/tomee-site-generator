@@ -12,9 +12,9 @@ NOTE: Vulnerabilities that are not TomEE vulnerabilities but have either been in
 
 Please note that binary patches are never provided.
 If you need to apply a source code patch, use the building instructions for the Apache TomEE version that you are using.
-Instructions for building TomEE from source are available xref:../community/sources.adoc[here].
+Instructions for building TomEE from source are available xref:../community/contributing/index.adoc[here].
 
-If you need help on building or configuring TomEE or other help on following the instructions to mitigate the known vulnerabilities listed here, please send your questions to the public xref:../support.adoc[Users mailing list]
+If you need help on building or configuring TomEE or other help on following the instructions to mitigate the known vulnerabilities listed here, please send your questions to the public xref:../community/support.adoc[Users mailing list]
 
 If you have encountered an unlisted security vulnerability or other unexpected behaviour that has security impact, or if the descriptions here are incomplete, please report them privately to the https://www.apache.org/security[Apache Security Team].
 Thank you.

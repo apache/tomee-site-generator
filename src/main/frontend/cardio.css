@@ -1803,3 +1803,55 @@ a.box:focus {
   text-decoration: none;
   border-color: var(--box-accent);
 }
+
+.tomee-cat {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Ribbon in the top right corner, below the navigation bar */
+.github-ribbon {
+  position: absolute;
+  z-index: 10;
+  top: 71px;
+  right: 0;
+  display: none;
+  width: 170px;
+  height: 170px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.github-ribbon span {
+  position: absolute;
+  top: 42px;
+  right: -52px;
+  width: 230px;
+  padding: 6px 0;
+  color: var(--white);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  background: var(--violet);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  transform: rotate(45deg);
+  pointer-events: auto;
+}
+
+.github-ribbon:focus-visible span {
+  outline: 2px solid var(--white);
+  outline-offset: -5px;
+}
+
+@media (min-width: 768px) {
+  .github-ribbon:has(~ #main-block #intro) {
+    display: block;
+  }
+}
+
+/* On other pages only where it does not cover the text */
+@media (min-width: 1480px) {
+  .github-ribbon {
+    display: block;
+  }
+}

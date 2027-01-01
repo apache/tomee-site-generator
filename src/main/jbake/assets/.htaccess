@@ -191,12 +191,12 @@ Redirect permanent /articles.html https://tomee.apache.org/docs.html
 Redirect permanent /powered-by.html https://tomee.apache.org/docs.html
 Redirect permanent /dev/openejb-release-process.html https://tomee.apache.org/dev/release-tomee.html
 Redirect permanent /dev/logging.html https://tomee.apache.org/docs.html
-Redirect permanent /dev/building-from-source.html https://tomee.apache.org/community/sources.html
+Redirect permanent /dev/building-from-source.html https://tomee.apache.org/community/contributing/
 Redirect permanent /dev/design-nova-configuration-factory.html https://tomee.apache.org/dev/design-configuration-factory.html
 Redirect permanent /dev/design-classic-assembler.html https://tomee.apache.org/dev/design-assembler.html
-Redirect permanent /dev/website-dev.html https://tomee.apache.org/community/contributing/website.html
-Redirect permanent /dev/contribution-tips.html https://tomee.apache.org/community/contributing/contribution-tips.html
-Redirect permanent /dev/take-my-code.html https://tomee.apache.org/community/contributing/workflow.html
+Redirect permanent /dev/website-dev.html https://tomee.apache.org/community/contributing/#website
+Redirect permanent /dev/contribution-tips.html https://tomee.apache.org/community/contributing/
+Redirect permanent /dev/take-my-code.html https://tomee.apache.org/community/contributing/
 Redirect permanent /dev/validation-keys-audit-report.html https://tomee.apache.org/dev/writing-validation-tests.html
 Redirect permanent /dev/roadmap.html https://tomee.apache.org/community/index.html
 Redirect permanent /dev/cdi-tck-webappsdeployer.html https://tomee.apache.org/community/index.html
@@ -212,3 +212,18 @@ RewriteRule ^jakartaee-(8|9)\.0/javadoc/((javax|jakarta)/.+)$ https://jakarta.ee
 RewriteRule ^jakartaee-9\.1/javadoc/(jakarta/.+)$ https://jakarta.ee/specifications/platform/9.1/apidocs/$1 [R=301,L]
 RewriteRule ^jakartaee-(8|9)\.0/javadoc(/.*)?$ https://jakarta.ee/specifications/platform/$1/apidocs/ [R=301,L]
 RewriteRule ^jakartaee-9\.1/javadoc(/.*)?$ https://jakarta.ee/specifications/platform/9.1/apidocs/ [R=301,L]
+
+# The community pages were merged
+Redirect permanent /community/contributing/contribution-tips.html https://tomee.apache.org/community/contributing/
+Redirect permanent /community/contributing/workflow.html https://tomee.apache.org/community/contributing/
+Redirect permanent /community/contributing/jira-ticket.html https://tomee.apache.org/community/contributing/
+Redirect permanent /community/contributing/process-task.html https://tomee.apache.org/community/contributing/
+Redirect permanent /community/contributing/submit-changes.html https://tomee.apache.org/community/contributing/
+Redirect permanent /community/contributing/website.html https://tomee.apache.org/community/contributing/#website
+Redirect permanent /community/sources.html https://tomee.apache.org/community/contributing/
+Redirect permanent /contribute.html https://tomee.apache.org/community/contributing/
+Redirect permanent /community/social.html https://tomee.apache.org/community/
+Redirect permanent /support.html https://tomee.apache.org/community/support.html
+Redirect permanent /security/support.html https://tomee.apache.org/community/support.html
+Redirect permanent /mailing-lists.html https://tomee.apache.org/community/support.html#mailing-lists
+Redirect permanent /commercial-support.html https://tomee.apache.org/community/commercial.html

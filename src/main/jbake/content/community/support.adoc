@@ -1,0 +1,56 @@
+= Support
+:jbake-date: 2016-03-16
+:jbake-type: page
+:jbake-status: published
+
+Support for Apache TomEE is given freely by the community.
+The Apache Software Foundation has no paid developers or support staff, so all answers come from volunteers.
+Please help other users too when you can.
+
+== Ask a question
+
+Write to the users mailing list. To get the answers, subscribe first.
+
+[[mailing-lists]]
+== Mailing lists
+
+[cols="1,2,2,1",options="header"]
+|===
+|List |Purpose |Join or leave |Archive
+
+|link:mailto:users@tomee.apache.org[users]
+|Questions and problems
+|link:mailto:users-subscribe@tomee.apache.org[Subscribe], link:mailto:users-unsubscribe@tomee.apache.org[unsubscribe]
+|link:++https://lists.apache.org/list.html?users@tomee.apache.org++[Read]
+
+|link:mailto:dev@tomee.apache.org[dev]
+|Development of TomEE, decisions and votes
+|link:mailto:dev-subscribe@tomee.apache.org[Subscribe], link:mailto:dev-unsubscribe@tomee.apache.org[unsubscribe]
+|link:++https://lists.apache.org/list.html?dev@tomee.apache.org++[Read]
+
+|link:mailto:commits@tomee.apache.org[commits]
+|Automatic mails about every change
+|link:mailto:commits-subscribe@tomee.apache.org[Subscribe], link:mailto:commits-unsubscribe@tomee.apache.org[unsubscribe]
+|link:++https://lists.apache.org/list.html?commits@tomee.apache.org++[Read]
+|===
+
+Older mails are also in the archives of https://marc.info/?l=openejb-user[MARC] and https://www.mail-archive.com/users@tomee.apache.org[The Mail Archive].
+
+== Report a bug
+
+Create an issue in the https://issues.apache.org/jira/projects/TOMEE[TomEE Jira].
+You need https://selfserve.apache.org/jira-account.html[an account] for that.
+Tell us the TomEE version and distribution, the Java version, and how we can reproduce the problem.
+
+== Report a security vulnerability
+
+Don't use Jira or a public mailing list. See xref:../security/security.adoc[Security] for how to report it privately.
+
+== Chat
+
+TomEE contributors also use the https://infra.apache.org/slack.html[ASF Slack].
+If you want to join, ask on the developer mailing list for an invitation.
+
+== Commercial support
+
+Some companies offer xref:commercial.adoc[commercial support] for TomEE.

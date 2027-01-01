@@ -6,8 +6,7 @@
 					<h3 class="white">Be simple.  Be certified. Be Tomcat.</h3>
 					<h5 class="light regular light-white">"A good application in a good server"</h5>
 					<ul class="social-footer">
-						<li><a href="https://www.facebook.com/ApacheTomEE/"><i class="fa fa-facebook"></i></a></li>
-						<li><a href="https://twitter.com/apachetomee"><i class="fa fa-twitter"></i></a></li>
+						<li><a href="https://github.com/apache/tomee" aria-label="Apache TomEE on GitHub"><i class="fa fa-github" aria-hidden="true"></i></a></li>
 					</ul>
 					<h5 class="light regular light-white">
 						<a href="<%if (content.rootpath) {%>${content.rootpath}<% } else { %><% }%>privacy-policy.html" class="white">Privacy Policy</a>
@@ -37,8 +36,8 @@
 							<h5><a href="<%if (content.rootpath) {%>${content.rootpath}<% } else { %><% }%>community/index.html" class="white">Community</a></h5>
 							<ul class="list-unstyled">
 								<li><a href="<%if (content.rootpath) {%>${content.rootpath}<% } else { %><% }%>community/contributors.html" class="regular light-white">Contributors</a></li>
-								<li><a href="<%if (content.rootpath) {%>${content.rootpath}<% } else { %><% }%>community/social.html" class="regular light-white">Social</a></li>
-								<li><a href="<%if (content.rootpath) {%>${content.rootpath}<% } else { %><% }%>community/sources.html" class="regular light-white">Sources</a></li>
+								<li><a href="<%if (content.rootpath) {%>${content.rootpath}<% } else { %><% }%>community/support.html" class="regular light-white">Support</a></li>
+								<li><a href="<%if (content.rootpath) {%>${content.rootpath}<% } else { %><% }%>community/contributing/" class="regular light-white">Contribute</a></li>
 							</ul>
 						</div>
 						<div class="col-sm-3 text-center-mobile">

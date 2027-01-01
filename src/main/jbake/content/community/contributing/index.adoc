@@ -1,0 +1,122 @@
+= Contribute to Apache TomEE
+:jbake-type: page
+:jbake-status: published
+
+Code, tests, documentation, examples and answers on the mailing list all help.
+You don't need to be a committer, and you don't need to ask for permission.
+
+== First steps
+
+. link:mailto:dev-subscribe@tomee.apache.org[Subscribe to the developer mailing list] and say hello. Ask "How can I help?" and tell us what you are interested in.
+. Find something small to work on.
+. Open a pull request on https://github.com/apache/tomee[GitHub].
+
+== Find a task
+
+All tasks are in the https://issues.apache.org/jira/projects/TOMEE[TomEE Jira].
+https://issues.apache.org/jira/issues/?jql=project%20%3D%20TOMEE%20AND%20resolution%20%3D%20Unresolved%20AND%20assignee%20is%20EMPTY%20ORDER%20BY%20updated%20DESC[Open issues without an assignee] are free to take.
+Anyone can read Jira. To create issues or write comments, https://selfserve.apache.org/jira-account.html[request an account].
+
+* Check first if there already is an issue for your idea. If not, create one.
+* If an issue is assigned to someone else, talk to them before you start.
+* Write a comment or ask on the developer mailing list to have an issue assigned to you.
+
+More tests, better documentation and more https://github.com/apache/tomee/tree/main/examples[examples] are always welcome.
+
+== Get the code
+
+Fork https://github.com/apache/tomee[apache/tomee] on GitHub and clone your fork.
+
+[cols="1,1,2",options="header"]
+|===
+|Branch |Version |Jakarta EE
+|`main` |TomEE 11 |Jakarta EE 11
+|`tomee-10.x` |TomEE 10 |Jakarta EE 10
+|===
+
+Changes go to `main` first, unless they only concern TomEE 10.
+
+== Build
+
+You need Java 17 and Maven 3.9 or higher.
+A quick build without tests:
+
+[source,bash]
+----
+mvn -Pquick -Dsurefire.useFile=false -DdisableXmlReport=true -DuniqueVersion=false -ff -Dassemble -DskipTests -DfailIfNoTests=false clean install
+----
+
+Only the TomEE distributions, which you then find in `tomee/apache-tomee/target`:
+
+[source,bash]
+----
+mvn clean install -pl tomee/apache-tomee -am -Dmaven.test.skip=true
+----
+
+A full build with `mvn clean install` runs thousands of tests and takes hours.
+You don't have to do that for every change.
+
+== Test
+
+Add a test for your change and run the tests of the module you changed:
+
+[source,bash]
+----
+mvn -pl container/openejb-core test -Dtest=MyTestClass
+----
+
+Then check the code style and the license headers, as every pull request does:
+
+[source,bash]
+----
+mvn clean install -DskipTests -Pstyle,rat
+----
+
+== Open a pull request
+
+* Create a branch for your change, for example with the Jira key as its name.
+* Start the title with the Jira key, for example `TOMEE-1234 - Fix the failover of JMS messages`.
+* Describe what was wrong and how you solved it.
+* Keep it small. Small changes are reviewed sooner and are easier to discuss.
+* Don't mix a change with reformatting. Nobody can see the real change then.
+
+A committer reviews and merges the pull request.
+If nobody answers after some days, send a mail to the developer mailing list.
+Put the topic first in the subject, for example "JMS failover issues - PR 451" instead of "Review PR 451".
+
+The https://ci-builds.apache.org/job/Tomee/[Jenkins jobs] run the complete tests after the merge.
+
+[[website]]
+== Improve this website
+
+The pages are in the https://github.com/apache/tomee-site-generator[tomee-site-generator] repository. Its README explains how to build and preview them.
+Open a pull request there. After the merge, a https://ci-builds.apache.org/job/Tomee/job/site-publish/[Jenkins job] publishes the changes.
+
+The documentation and the examples are in the `docs` and `examples` folders of the https://github.com/apache/tomee[TomEE repository].
+
+== Be brave
+
+Don't assume everything has already been discussed a million times and you're the only one who doesn't know and so you shouldn't bother anyone and should just figure it out on your own. That thinking is your enemy. Don't do that or you will get nowhere ... very slowly. So slowly that now you feel you really can't ask about it because surely everyone assumes you know it or have done it by now. That thinking is a terrible trap. Ask questions. Post your thoughts.
+
+Don't worry about asking "stupid" questions on the list -- even simple questions have great value. They often lead to surprisingly good discussions. They also have a profound impact on the people around you, the ones you don't see.
+
+There are always a handful of people silently reading the list and wishing they could participate, but are less brave. Whenever someone like you finally does show up and asks basic questions and shows it's ok, we usually get another 1 or 2 new faces who suddenly find the courage to speak up.
+
+Maybe it's like Karaoke; if the people singing sound like you when you sing, there are better odds you might get up and sign too. Seeing people like yourself do the things you want to do is inspiring.
+
+== Start small
+
+You may suddenly get a creative surge and see many many things that could be done. One thing you learn about open source is that you never know when life is going to intervene and you have to stop. So it's always really good to get a little tiny thing working, checked in, and just grow it iteratively as time permits. It is a practice that is key for people of any skill level. And it goes wonderfully with Open Source as it adds plenty of space for new ideas. Stone soup starts with the stone, not the soup!
+
+So no matter how big the idea or task, ask yourself "do I really need all of this to get started?". Start with the tiniest possible version. And then cut it down again :)
+
+Code is easier to grow than change. And with today's refactoring tools even change is pretty easy. What's hard is taking a big piece of code and jamming it into another big piece of code. Don't work too long in isolation.
+
+Start small, get it checked in (or open a pull request) and work iteratively.
+
+== Becoming a committer
+
+Nobody cares how much code you can write or how fast you can write it.
+We all contribute what we can, when we can.
+When people feel comfortable with your work, they vote you in as a committer, and not much changes: you can merge pull requests yourself.
+xref:../../management-and-voting.adoc[Roles and voting] explains how we decide.
