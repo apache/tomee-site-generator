@@ -112,8 +112,12 @@ new Source("https://github.com/apache/tomee.git", "tomee-10.x", "tomee-10.3", fa
 - `label` and `description` are shown on `docs.html`.
 - `javadoc` selects the packages for the Javadoc.
 - `javadocLibraries` is the URL of a zip file whose jars are the classpath of the `javadoc` tool.
-Update it together with the version. Source files that still use unknown types are left out, the build log lists them.
+Update it together with the version.
 - `javadocArchive` is the URL of a released Javadoc jar. It is published instead of generating the Javadoc from the sources.
+
+`src/main/resources/javadoc-libraries.txt` lists further libraries for that classpath, for example JUnit and Arquillian, which are not part of a TomEE distribution.
+Source files that use types from none of these libraries are missing in the Javadoc.
+The build log lists them after `leaving out files with unresolved types`. Add the missing libraries to the file in this case.
 
 If no Javadoc can be generated, the log contains `ERROR: No javadoc generated for ...` and `docs.html` does not link to it.
 

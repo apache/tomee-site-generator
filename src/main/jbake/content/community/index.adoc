@@ -33,6 +33,7 @@ Apache TomEE is built by volunteers. Questions, bug reports, documentation and c
     <ul>
       <li><i class="fa fa-fw fa-trophy" aria-hidden="true"></i> <a href="contributors.html">Wall of fame</a></li>
       <li><i class="fa fa-fw fa-folder-open-o" aria-hidden="true"></i> <a href="contributor-resources.html">Contributor and committer resources</a></li>
+      <li><i class="fa fa-fw fa-check-square-o" aria-hidden="true"></i> <a href="../management-and-voting.html">Roles and voting</a></li>
       <li><i class="fa fa-fw fa-share-alt" aria-hidden="true"></i> <a href="social.html">Social media</a></li>
     </ul>
   </div>
